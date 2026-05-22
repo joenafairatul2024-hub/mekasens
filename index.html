@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mekatronika | Dashboard Sensor Utama</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    animation: {
+                        'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #06b6d4; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #0891b2; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-300 font-sans antialiased min-h-screen">
+
+    <header class="bg-slate-950 border-b border-cyan-500/30 shadow-[0_4px_30px_rgba(6,182,212,0.15)] sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <i class="fa-solid fa-microchip text-3xl text-cyan-400"></i>
+                <h1 class="text-2xl font-bold text-white tracking-wider">MECHA<span class="text-cyan-400">SENSE</span></h1>
+            </div>
+            <div class="mt-4 md:mt-0 flex items-center bg-slate-800 px-4 py-2 rounded-full border border-slate-700">
+                <div class="w-3 h-3 rounded-full bg-red-500 animate-pulse-fast mr-2"></div>
+                <span class="text-sm font-mono text-cyan-300">SYSTEM ONLINE : SIMULATION MODE</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="mb-8">
+            <h2 class="text-3xl font-bold text-white mb-2">Modul Sensor Mekatronika</h2>
+            <p class="text-slate-400 max-w-3xl">Pelajari prinsip kerja sensor-sensor esensial dalam dunia robotika dan otomasi industri. Dashboard di bawah ini menampilkan simulasi pembacaan data sensor secara real-time.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <div class="bg-slate-800 rounded-xl p-6 border border-slate-700 hover:border-cyan-500 transition-all duration-300 shadow-lg relative group overflow-hidden">
+                <div class="absolute top-0 right-0 w-24 h-24 bg-cyan-500/10 rounded-bl-full -z-10 group-hover:bg-cyan-500/20 transition-colors"></div>
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-white">Ultrasonik (HC-SR04)</h3>
+                    <i class="fa-solid fa-wave-square text-cyan-400 text-2xl"></i>
+                </div>
+                <p class="text-sm mb-3"><strong>Prinsip Kerja:</strong> Memancarkan gelombang suara frekuensi tinggi (ultrasonik) dan menghitung waktu pantulan (echo) dari objek untuk menentukan jarak.</p>
+                <p class="text-sm text-cyan-200 mb-6"><strong>Aplikasi:</strong> Robot penghindar rintangan (obstacle avoidance), pengukuran level cairan di tangki industri.</p>
+                
+                <div class="bg-slate-950 p-4 rounded-lg mt-auto">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-xs text-slate-500 uppercase tracking-wider">Live Data</span>
+                        <i class="fa-solid fa-rss text-xs text-emerald-400 animate-pulse"></i>
+                    </div>
+                    <div class="text-2xl font-mono text-emerald-400">
+                        <span id="data-ultrasonic">0</span> <span class="text-sm text-slate-400">cm</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-800 rounded-xl p-6 border border-slate-700 hover:border-orange-500 transition-all duration-300 shadow-lg relative group overflow-hidden">
+                <div class="absolute top-0 right-0 w-24 h-24 bg-orange-500/10 rounded-bl-full -z-10 group-hover:bg-orange-500/20 transition-colors"></div>
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-white">Suhu & Kelembaban (DHT22)</h3>
+                    <i class="fa-solid fa-temperature-half text-orange-400 text-2xl"></i>
+                </div>
+                <p class="text-sm mb-3"><strong>Prinsip Kerja:</strong> Menggunakan termistor untuk mengukur suhu dan sensor kapasitif untuk mengukur kadar air (kelembaban) di udara sekitar.</p>
+                <p class="text-sm text-orange-200 mb-6"><strong>Aplikasi:</strong> Sistem HVAC, *smart agriculture* (rumah kaca), pemantauan ruang server.</p>
+                
+                <div class="bg-slate-950 p-4 rounded-lg mt-auto grid grid-cols-2 gap-4">
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs text-slate-500 uppercase tracking-wider">Suhu</span>
+                        </div>
+                        <div class="text-xl font-mono text-orange-400">
+                            <span id="data-temp">0.0</span> <span class="text-sm text-slate-400">°C</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs text-slate-500 uppercase tracking-wider">Kelembaban</span>
+                        </div>
+                        <div class="text-xl font-mono text-blue-400">
+                            <span id="data-hum">0.0</span> <span class="text-sm text-slate-400">%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-800 rounded-xl p-6 border border-slate-700 hover:border-purple-500 transition-all duration-300 shadow-lg relative group overflow-hidden">
+                <div class="absolute top-0 right-0 w-24 h-24 bg-purple-500/10 rounded-bl-full -z-10 group-hover:bg-purple-500/20 transition-colors"></div>
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-white">IMU (MPU6050)</h3>
+                    <i class="fa-solid fa-compass text-purple-400 text-2xl"></i>
+                </div>
+                <p class="text-sm mb-3"><strong>Prinsip Kerja:</strong> Memanfaatkan teknologi MEMS (*Micro-Electro-Mechanical Systems*) untuk mengukur percepatan statis/dinamis (Accelerometer) dan kecepatan sudut (Gyroscope).</p>
+                <p class="text-sm text-purple-200 mb-6"><strong>Aplikasi:</strong> Stabilisasi Drone, *Self-balancing robot*, navigasi inersial.</p>
+                
+                <div class="bg-slate-950 p-4 rounded-lg mt-auto grid grid-cols-2 gap-4">
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs text-slate-500 uppercase tracking-wider">Accel (X)</span>
+                        </div>
+                        <div class="text-xl font-mono text-purple-400">
+                            <span id="data-accel">0.00</span> <span class="text-sm text-slate-400">g</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs text-slate-500 uppercase tracking-wider">Gyro (Z)</span>
+                        </div>
+                        <div class="text-xl font-mono text-pink-400">
+                            <span id="data-gyro">0.0</span> <span class="text-sm text-slate-400">°/s</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-800 rounded-xl p-6 border border-slate-700 hover:border-red-500 transition-all duration-300 shadow-lg relative group overflow-hidden">
+                <div class="absolute top-0 right-0 w-24 h-24 bg-red-500/10 rounded-bl-full -z-10 group-hover:bg-red-500/20 transition-colors"></div>
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-white">Inframerah / Garis</h3>
+                    <i class="fa-solid fa-road text-red-400 text-2xl"></i>
+                </div>
+                <p class="text-sm mb-3"><strong>Prinsip Kerja:</strong> Memancarkan cahaya inframerah ke permukaan. Warna terang memantulkan IR, warna gelap menyerapnya. Fotodiode membaca intensitas pantulan.</p>
+                <p class="text-sm text-red-200 mb-6"><strong>Aplikasi:</strong> *Line follower robot*, penghitung barang di konveyor pabrik.</p>
+                
+                <div class="bg-slate-950 p-4 rounded-lg mt-auto flex justify-between items-center">
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs text-slate-500 uppercase tracking-wider">Status Pemukaan</span>
+                        </div>
+                        <div class="text-2xl font-mono font-bold" id="data-ir-color">
+                            MENUNGGU...
+                        </div>
+                    </div>
+                    <div class="w-8 h-8 rounded-full bg-slate-700 border-2 border-slate-500" id="data-ir-indicator"></div>
+                </div>
+            </div>
+
+            <div class="bg-slate-800 rounded-xl p-6 border border-slate-700 hover:border-yellow-400 transition-all duration-300 shadow-lg relative group overflow-hidden">
+                <div class="absolute top-0 right-0 w-24 h-24 bg-yellow-400/10 rounded-bl-full -z-10 group-hover:bg-yellow-400/20 transition-colors"></div>
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-white">Sensor Cahaya (LDR)</h3>
+                    <i class="fa-regular fa-lightbulb text-yellow-400 text-2xl"></i>
+                </div>
+                <p class="text-sm mb-3"><strong>Prinsip Kerja:</strong> *Light Dependent Resistor* adalah komponen yang nilai resistansinya akan mengecil apabila intensitas cahaya yang diterimanya semakin tinggi.</p>
+                <p class="text-sm text-yellow-200 mb-6"><strong>Aplikasi:</strong> Lampu jalan otomatis, *Solar Tracker* (pelacak matahari), sistem alarm keamanan.</p>
+                
+                <div class="bg-slate-950 p-4 rounded-lg mt-auto relative">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-xs text-slate-500 uppercase tracking-wider">Intensitas Cahaya</span>
+                        <i class="fa-solid fa-sun text-xs text-yellow-400"></i>
+                    </div>
+                    <div class="text-2xl font-mono text-yellow-400 mb-2">
+                        <span id="data-ldr">0</span> <span class="text-sm text-slate-400">%</span>
+                    </div>
+                    <div class="w-full bg-slate-800 rounded-full h-1.5">
+                        <div class="bg-yellow-400 h-1.5 rounded-full transition-all duration-500" id="data-ldr-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // Fungsi utilitas untuk angka acak
+        function getRandomInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function getRandomFloat(min, max, decimals) {
+            const str = (Math.random() * (max - min) + min).toFixed(decimals);
+            return parseFloat(str);
+        }
+
+        // Fungsi Simulasi Sensor
+        function updateSensors() {
+            // 1. Ultrasonik (Jarak: 5cm - 100cm)
+            document.getElementById('data-ultrasonic').innerText = getRandomInt(5, 100);
+
+            // 2. DHT22 (Suhu: 25.0 - 32.0 °C, Kelembaban: 50.0 - 75.0 %)
+            document.getElementById('data-temp').innerText = getRandomFloat(25.0, 32.0, 1);
+            document.getElementById('data-hum').innerText = getRandomFloat(50.0, 75.0, 1);
+
+            // 3. MPU6050 (Accel: -1.50 to 1.50 g, Gyro: -45.0 to 45.0 °/s)
+            document.getElementById('data-accel').innerText = getRandomFloat(-1.50, 1.50, 2);
+            document.getElementById('data-gyro').innerText = getRandomFloat(-45.0, 45.0, 1);
+
+            // 4. Sensor Garis/IR (Simulasi membaca garis putih atau gelap)
+            const isWhite = Math.random() > 0.5;
+            const irText = document.getElementById('data-ir-color');
+            const irIndicator = document.getElementById('data-ir-indicator');
+            
+            if(isWhite) {
+                irText.innerText = 'TERANG';
+                irText.className = 'text-2xl font-mono font-bold text-white';
+                irIndicator.className = 'w-8 h-8 rounded-full bg-white shadow-[0_0_15px_rgba(255,255,255,0.8)] border-2 border-slate-300';
+            } else {
+                irText.innerText = 'GELAP';
+                irText.className = 'text-2xl font-mono font-bold text-slate-500';
+                irIndicator.className = 'w-8 h-8 rounded-full bg-slate-900 border-2 border-slate-700';
+            }
+
+            // 5. Sensor LDR (Intensitas: 10% - 95%)
+            const lightLevel = getRandomInt(10, 95);
+            document.getElementById('data-ldr').innerText = lightLevel;
+            document.getElementById('data-ldr-bar').style.width = lightLevel + '%';
+        }
+
+        // Inisialisasi awal
+        updateSensors();
+
+        // Update data secara real-time setiap 1.5 detik
+        setInterval(updateSensors, 1500);
+    </script>
+</body>
+</html>
